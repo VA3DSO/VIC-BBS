@@ -250,7 +250,7 @@ void backup() {
 
                     if (gotouser(id) == 0) {
 
-                        clear(rec);
+                        memset(rec, 0, sizeof(rec));
                         cbm_read(1, rec, USER_RECLEN);
 
                         if (errorcheck() == 0) {
@@ -526,7 +526,7 @@ void validateusers(void) {
 
             if (gotouser(id) == 0) {
 
-                clear(rec);
+                memset(rec, 0, sizeof(rec));
                 cbm_read(1, rec, USER_RECLEN);
 
                 strncpy(user, rec, 6);
@@ -615,7 +615,7 @@ void dos_commands(void) {
                 print("\n\02200 OK\222\n");
             }
         } else if (I[0] == '#') {
-            clear(temp);
+            memset(temp, 0, sizeof(temp));
             temp[0] = I[1];
             if ((I[2] == '0') || (I[2] == '1' )) {
                 temp[1] = I[2];

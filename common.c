@@ -310,7 +310,7 @@ void loadstats() {
 
         if (e == 0) {
 
-            clear(t);
+            memset(t, 0, sizeof(t));
             c = 0;
             j = 0;
 
@@ -343,7 +343,7 @@ void loadstats() {
                             print("\022ERROR! Unexpected field!\n");
                     }
 
-                    clear(t);
+                    memset(t, 0, sizeof(t));
                     c++;
                     j = 0;
 
@@ -377,8 +377,11 @@ void savestats() {
 
     char e, buffer[40], t[15];
 
-    clear(buffer);
-    clear(t);
+    memset(buffer, 0, sizeof(buffer));
+    memset(t, 0, sizeof(t));
+
+    memset(buffer, 0, sizeof(buffer));
+    memset(t, 0, sizeof(t));
 
     if (strlen(S.LASTCALLER) < 1) {
         strcpy(S.LASTCALLER, "NOBODY");
@@ -508,7 +511,7 @@ int showfile(char *filename, char drive, char pauseatend, int msgnum) {
 
         st = 0;
         c = 0;
-        clear(W);
+        memset(W, 0, sizeof(W));
 
         if (msgnum > 0) {
 
@@ -597,7 +600,7 @@ char open_userfile() {
     strcpy(O, "r0:users=users");
     cbm_write(15, O, strlen(O));
 
-    clear(err);
+    memset(err, 0, sizeof(err));
     cbm_read(15, err, 2);
     e = (char)atoi(err);
 
@@ -633,7 +636,7 @@ char loaduser(char id) {
 
     char rec[USER_RECLEN], e = 0;
 
-    clear(rec);
+    memset(rec, 0, sizeof(rec));
     memset(&U, 0, sizeof(U));
 
     if (open_userfile() == 0) {
@@ -682,7 +685,7 @@ char loaduser(char id) {
             U.LASTREAD = S.NUMMESGS;
         }
 
-        clear(O);
+        memset(O, 0, sizeof(O));
 
         /* month */
         strncpy(O, rec + 68, 2);
@@ -832,12 +835,6 @@ void showerr(char *err) {
 
     print("\222\n\n");
 
-}
-
-void clear(char *str) {
-    while (*str) {
-        *str++ = '\0';
-    }
 }
 
 void trim(char *str) {
@@ -1143,9 +1140,9 @@ void input(char fmt, int min, int max, char editmode) {
      *   'P' password'
      *   'G' game mode - not char[13] at end of input
      *
-     * min = 0 to 40
+     * min = 0 to 39
      *
-     * max = 0 to 40
+     * max = 0 to 39
      *
      * editmode = TRUE or FALSE
      *   TRUE = editing existing data in I[]
@@ -1159,14 +1156,32 @@ void input(char fmt, int min, int max, char editmode) {
     char done = FALSE, ch, hc = 0;
     char tries = 0;
 
+    /* check limits */
+    if (max < 1) {
+        max = 1;
+    }
+
+    if (max > 39) {
+        max = 39;
+    }
+
+    if (min < 0) {
+        min = 0;
+    }
+
+    if (min > 39) {
+        min = 39;
+    }
+
     /* reduce max by 1 since we count starting at zero instead of one */
     max--;
-    if (max < 0) {
-        max = 0;
+
+    if (min > max + 1) {
+        min = max +1;
     }
 
     if (editmode == FALSE) {
-        clear(I);
+        memset(I, 0, sizeof(I));
         i = 0;
     } else {
         for (i = 0; i < strlen(I); i++) {
@@ -1177,7 +1192,7 @@ void input(char fmt, int min, int max, char editmode) {
     }
 
     if (fmt == 'W') {
-        clear(W);
+        memset(W, 0, sizeof(W));
     }
 
     do {
@@ -1190,10 +1205,12 @@ void input(char fmt, int min, int max, char editmode) {
         }
 
         if (ch == 255) {
+            I[i] = '\0';
             done = TRUE;
             break;
         } else if (ch == 13) {
             if (hc >= min) {
+                I[i] = '\0';
                 if (fmt != 'G') {
                     putch(ch);
                 }
@@ -1202,7 +1219,7 @@ void input(char fmt, int min, int max, char editmode) {
             } else {
                 if (fmt != 'G') {
                     sprintf(O, "\n\n\022MIN %i CHARS REQ\nTry again...\n>", min); print(O);
-                    clear(I);
+                    memset(I, 0, sizeof(I));
                     i = 0;
                 }
             }
@@ -1217,7 +1234,7 @@ void input(char fmt, int min, int max, char editmode) {
                     putch(20);
                 }
             }
-        } else if ((hc <= max) && (i < 40)) {
+        } else if ((hc <= max) && (i < 39)) {
 
             /* filter char here based on 'fmt' */
 
@@ -1240,7 +1257,7 @@ void input(char fmt, int min, int max, char editmode) {
                         if (I[j] == 32) {
                             /* found last space! */
                             c = 0;
-                            clear(W);
+                            memset(W, 0, sizeof(W));
                             for (k = j + 1; k < i; k++) {
                                 W[c] = I[k];
                                 c++;
@@ -1256,6 +1273,7 @@ void input(char fmt, int min, int max, char editmode) {
                     }
                     if (done == FALSE) {
                         /* we didn't find a space to wrap with! */
+                        I[i] = '\0';
                         done = TRUE;
                         putch(13);
                         break;
@@ -1267,6 +1285,8 @@ void input(char fmt, int min, int max, char editmode) {
         }
 
     } while (done == FALSE);
+
+    I[i] = '\0';
 
 }
 

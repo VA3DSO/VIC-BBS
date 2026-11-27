@@ -73,7 +73,6 @@ char getch();
 char pause(char);
 char errorcheck();
 void showerr(char*);
-void clear(char*);
 void trim(char*);
 char hardchar(char);
 void gettime();

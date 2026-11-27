@@ -55,8 +55,8 @@ void main(void) {
         }
 
         /* CLEAN UP */
-        memset(&I, 0, sizeof(I));
-        memset(&W, 0, sizeof(W));
+        memset(I, 0, sizeof(I));
+        memset(W, 0, sizeof(W));
 
         bootstrap("BBS");
 
@@ -199,9 +199,9 @@ char file_edit(char *filename, char drive, int msgnum) {
         do {
 
             if ((wrap == 'W') && (strlen(W) > 0)) {
-                clear(I);
+                memset(I, 0, sizeof(I));
                 strcpy(I, W);
-                clear(W);
+                memset(W, 0, sizeof(W));
                 print(I);
                 input(wrap, 0, 21, TRUE);
             } else {
@@ -333,7 +333,7 @@ char file_edit(char *filename, char drive, int msgnum) {
                             if ((Q1 >= QR) && (Q1 <= QR + QX) && (Q2 >= QR) && (Q2 <= QR + QX)) {
 
                                 /* we have our line! */
-                                clear(I);
+                                memset(I, 0, sizeof(I));
                                 j = 0;
                                 for (K = Q1; K <= Q2; K++) {
                                     I[j] = PEEK(K);
@@ -416,7 +416,7 @@ char file_edit(char *filename, char drive, int msgnum) {
                                 }
                                 if ((Q1 >= QR) && (Q1 <= QR + QX) && (Q2 >= QR) && (Q2 <= QR + QX)) {
                                     /* we have our line! */
-                                    clear(O);
+                                    memset(O, 0, sizeof(O));
                                     j = 0;
                                     for (K = Q1; K < Q2; K++) {
                                         O[j] = PEEK(K);
@@ -537,7 +537,7 @@ char file_edit(char *filename, char drive, int msgnum) {
                     }
                 }
                 QX--;
-                clear(I);
+                memset(I, 0, sizeof(I));
             }
 
         } while (editing == TRUE);

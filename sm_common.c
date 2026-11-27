@@ -243,7 +243,7 @@ int showfile(char *filename, char pauseatend) {
 
         st = 0;
         c = 0;
-        clear(W);
+        memset(W, 0, sizeof(W));
 
         do {
 
@@ -333,12 +333,6 @@ void showerr(char *err) {
 
     print("\222\n\n");
 
-}
-
-void clear(char *str) {
-    while (*str) {
-        *str++ = '\0';
-    }
 }
 
 void trim(char *str) {
@@ -496,13 +490,31 @@ void input(char fmt, int min, int max) {
     int i;
     char done = FALSE, ch;
 
-    /* reduce max by 1 since we count starting at zero instead of one */
-    max--;
-    if (max < 0) {
-        max = 0;
+    /* check limits */
+    if (max < 1) {
+        max = 1;
     }
 
-    clear(I);
+    if (max > 39) {
+        max = 39;
+    }
+
+    if (min < 0) {
+        min = 0;
+    }
+
+    if (min > 39) {
+        min = 39;
+    }
+
+    /* reduce max by 1 since we count starting at zero instead of one */
+    max--;
+
+    if (min > max + 1) {
+        min = max +1;
+    }
+
+    memset(I, 0, sizeof(I));
     i = 0;
 
     do {
@@ -514,6 +526,7 @@ void input(char fmt, int min, int max) {
             break;
         } else if (ch == 13) {
             if (i >= min) {
+                I[i] = '\0';
                 putch(ch);
                 done = TRUE;
                 break;
@@ -525,7 +538,7 @@ void input(char fmt, int min, int max) {
                 i--;
                 putch(20);
             }
-        } else if ((i <= max) && (i < 40)) {
+        } else if ((i <= max) && (i < 39)) {
 
             if ((ch != 17) && (ch != 19) && (ch != 29) && (ch != 145) && (ch != 147) && (ch != 148) && (ch != 157)) {
                 I[i] = ch;
@@ -541,6 +554,8 @@ void input(char fmt, int min, int max) {
 
     } while (done == FALSE);
 
+    I[i] = '\0';
+    
 }
 
 void clearbuffer(void) {

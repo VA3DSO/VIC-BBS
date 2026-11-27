@@ -139,14 +139,14 @@ void rec_file(void) {
 
         print("\n4 Line Desc:\n");
         print("(/s to save)\n");
-        clear(W);
+        memset(W, 0, sizeof(W));
 
         for (t = 0; t < 4; t++) {
 
             if (strlen(W) > 0) {
-                clear(I);
+                memset(I, 0, sizeof(I));
                 strcpy(I, W);
-                clear(W);
+                memset(W, 0, sizeof(W));
                 print(I);
                 input('W', 0, 21, TRUE);
             } else {
@@ -172,7 +172,7 @@ void rec_file(void) {
             }
         }
 
-        clear(O);
+        memset(O, 0, sizeof(O));
         for (i=0; i<21; i++) {
             O[i] = 163;
         }

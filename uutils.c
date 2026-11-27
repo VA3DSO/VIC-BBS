@@ -184,12 +184,12 @@ void genuserlist() {
 
     for(id=1; id<255; id++) {
         gotouser(id);
-        clear(un);
+        memset(un, 0, sizeof(un));
         cbm_read(1, un, 12);
         if (un[0] != 255) {
             users++;
             trim(un);
-            clear(O);
+            memset(O, 0, sizeof(O));
             sprintf(O, "%-3i %s\n", id, un);
             cbm_write(3, O, strlen(O));
         }

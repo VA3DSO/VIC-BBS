@@ -222,9 +222,15 @@ void setstr(char *dest, const char *src, int len) {
 
     int i;
 
-    memset(dest, 0, len);                   // zero out string
-    
-    for (i = 0; i < len && src[i]; i++) {
-        dest[i] = src[i];
+    if (len > 0) {
+
+        memset(dest, 0, (size_t)len);                   // zero out string
+        
+        for (i = 0; i < (len - 1) && src[i] != '\0'; i++) {
+            dest[i] = src[i];
+        }
+        dest[i] = '\0';
+
     }
+
 }

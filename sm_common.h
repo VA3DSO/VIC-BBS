@@ -59,7 +59,6 @@ void input(char, int, int);
 char getch();
 char errorcheck();
 void showerr(char*);
-void clear(char*);
 void trim(char*);
 void gettime();
 void getdate();

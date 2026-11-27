@@ -412,8 +412,8 @@ void logon() {
     } while (done == FALSE);
 
     /* CLEAN UP */
-    memset(&I, 0, sizeof(I));
-    memset(&W, 0, sizeof(W));
+    memset(I, 0, sizeof(I));
+    memset(W, 0, sizeof(W));
 
 }
 
@@ -479,8 +479,8 @@ void main_menu() {
                 bulletins();
                 break;
             case 'P':
-                memset(&I, 0, sizeof(I));
-                memset(&W, 0, sizeof(W));
+                memset(I, 0, sizeof(I));
+                memset(W, 0, sizeof(W));
                 post_message(0);
                 break;
             case 'R':
@@ -625,7 +625,7 @@ void bulletins() {
             } else if ((b >=1) && (b <=255)) {
                 /* show bulletin */
                 print("\223\005");
-                clear(O);
+                memset(O, 0, sizeof(O));
                 strcpy(O, "b ");
                 strcat(O, I);
                 showfile(O, 8, FALSE, 0);
@@ -677,7 +677,7 @@ void read_messages() {
         sprintf(O, "Low Msg: %i\nHigh Msg: %i\nLast Read: %i\n", lm, S.NUMMESGS, lr);
         print(O);
 
-        clear(W);
+        memset(W, 0, sizeof(W));
 
         do {
 
@@ -819,7 +819,7 @@ void post_message(int replynum) {
                 sprintf(O, "Subj:%s\n", I);
                 cbm_write(2, O, strlen(O));
 
-                clear(O);
+                memset(O, 0, sizeof(O));
                 O[0] = 158;
                 for (i=1; i<22; i++) {
                     O[i] = 163;
@@ -907,20 +907,21 @@ void the_wall() {
                         if (strlen(I) > 0) {
                             cbm_write(2, I, strlen(I));
                         }
-                        clear(I);
+                        memset(I, 0, sizeof(I));
                         strcpy(I, "\005\222");
                         for (i = 0; i < 21; i++) {
                             strcat(I, "\300");
                         }
                         strcat(I, "\n");
                         cbm_write(2, I, strlen(I));
-                        clear(I);
-                        clear(O);
+                        memset(I, 0, sizeof(I));
+                        memset(O, 0, sizeof(O));
 
-                        clear(buf);
+                        memset(buf, 0, sizeof(buf));
+
                         while (cbm_read(3, buf, 32) > 0) {
                             cbm_write(2, buf, strlen(buf));
-                            clear(buf);
+                            memset(buf, 0, sizeof(buf));
                         }
 
                     }

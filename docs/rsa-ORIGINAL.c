@@ -172,7 +172,7 @@ void play_red_sector_a() {
         if (strlen(action) > 0) {
             strcpy(paction, action);
         }
-        clear(action);
+        memset(action, 0, sizeof(action));
         i = 0;
         while((I[i] != 13) && (I[i] != 0) && (I[i] != 32)) {
             i++;
@@ -188,7 +188,7 @@ void play_red_sector_a() {
         if (strlen(subject) > 0) {
             strcpy(psubject, subject);
         }
-        clear(subject);
+        memset(subject, 0, sizeof(subject));
         j = strlen(I) - len;
         strncpy(subject, &I[len], j);
         trim(strlower(subject));

@@ -180,6 +180,7 @@ char file_edit(char *filename, char drive, int msgnum) {
     int i, j, line, ln, df, offset, sto;
     unsigned int QX, Q1, Q2, K;
     char editing = TRUE, a, yn, res = 1, wrap = 'W';
+    char handled = TRUE;
 
     QX = file_load(filename, drive);
 
@@ -213,47 +214,58 @@ char file_edit(char *filename, char drive, int msgnum) {
 
                 strupper(I);
 
+                handled = TRUE;
+
                 switch(I[1]) {
                     case '@':
-                        /* debug! */
-                        sprintf(O, "\nLOCALMODE: %i\n", LOCALMODE); print(O);
-                        sprintf(O, "\nONLINE: %i\n", ONLINE); print(O);
-                        sprintf(O, "\nQR:%u\n", QR); print(O);
-                        sprintf(O, "QX:%u\n", QX); print(O);
-                        sprintf(O, "Q1:%u\n", Q1); print(O);
-                        sprintf(O, "Q2:%u\n", Q2); print(O);
-                        sprintf(O, "QZ:%u\n", QZ); print(O);
-                        print("\nFirst 5 Bytes:\n");
-                        for (K = QR; K < QR + 5; K++) {
-                            sprintf(O,"%u:%i ", K, PEEK(K)); print(O);
+                        if (U.SECURITY >= 5) {
+                            /* debug! */
+                            sprintf(O, "\nLOCALMODE: %i\n", LOCALMODE); print(O);
+                            sprintf(O, "\nONLINE: %i\n", ONLINE); print(O);
+                            sprintf(O, "\nQR:%u\n", QR); print(O);
+                            sprintf(O, "QX:%u\n", QX); print(O);
+                            sprintf(O, "Q1:%u\n", Q1); print(O);
+                            sprintf(O, "Q2:%u\n", Q2); print(O);
+                            sprintf(O, "QZ:%u\n", QZ); print(O);
+                            print("\nFirst 5 Bytes:\n");
+                            for (K = QR; K < QR + 5; K++) {
+                                sprintf(O,"%u:%i ", K, PEEK(K)); print(O);
+                            }
+                            print("\n\nLast 5 Bytes:\n");
+                            for (K = QR + QX - 5; K < QR + QX; K++) {
+                                sprintf(O,"%u:%i ", K, PEEK(K)); print(O);
+                            }
+                            sprintf(O, "\nLast Read: %i\n", U.LASTREAD); print(O);
+                            pause(FALSE);
+                            file_viewer(QX, FALSE, 0);
+                        } else {
+                            handled = FALSE;
                         }
-                        print("\n\nLast 5 Bytes:\n");
-                        for (K = QR + QX - 5; K < QR + QX; K++) {
-                            sprintf(O,"%u:%i ", K, PEEK(K)); print(O);
-                        }
-                        sprintf(O, "\nLast Read: %i\n", U.LASTREAD); print(O);
-                        pause(FALSE);
-                        file_viewer(QX, FALSE, 0);
                         break;
                     case '!':
-                        /* dump! */
-                        print("\223");
-                        j = 0;
-                        for (K = QR; K < QR + QX; K++) {
-                            sprintf(O,"%u:%c [%i]\n", K, PEEK(K), PEEK(K)); print(O);
-                            j++;
-                            if (j >= 21) {
-                                j = 0;
-                                if(pause(TRUE) == 'Q') {
-                                    K = QR + QX;
-                                    break;
+                        if (U.SECURITY >= 5) {
+                            /* dump! */
+                            print("\223");
+                            j = 0;
+                            for (K = QR; K < QR + QX; K++) {
+                                sprintf(O,"%u:%c [%i]\n", K, PEEK(K), PEEK(K)); print(O);
+                                j++;
+                                if (j >= 21) {
+                                    j = 0;
+                                    if(pause(TRUE) == 'Q') {
+                                        K = QR + QX;
+                                        break;
+                                    }
                                 }
                             }
+                            pause(FALSE);
+                        } else {
+                            handled = FALSE;
                         }
-                        pause(FALSE);
                         break;
                     case 'A':
                         /* abort */
+                        print("OK... ");
                         editing = FALSE;
                         res = 1;
                         break;
@@ -483,14 +495,18 @@ char file_edit(char *filename, char drive, int msgnum) {
                         file_viewer(QX, FALSE, 0);
                         break;
                     case 'C':
-                        print("\nCLEAR RAM?\n");
-                        yn = confirm();
-                        if (yn == TRUE) {
-                            QX = 0;
-                            print("DONE!\n");
-                            pause(FALSE);
+                        if (U.SECURITY >= 5) {
+                            print("\nCLEAR RAM?\n");
+                            yn = confirm();
+                            if (yn == TRUE) {
+                                QX = 0;
+                                print("DONE!\n");
+                                pause(FALSE);
+                            }
+                            file_viewer(QX, FALSE, 0);
+                        } else {
+                            handled = FALSE;
                         }
-                        file_viewer(QX, FALSE, 0);
                         break;
                     case 'H':
                     case '?':
@@ -498,7 +514,12 @@ char file_edit(char *filename, char drive, int msgnum) {
                         print("/a:Abort /s:Save \n/l:List  /p:Preview \n/e:Edit  /d:Delete\n/w:Wrap  /i:Insert\n");
                         break;
                     default:
-                        print("? unknown ?\nEnter /? for help!\n");
+                        handled = FALSE;
+                        break;
+                }
+
+                if (handled == FALSE) {
+                    print("? unknown ?\nEnter /? for help!\n");
                 }
 
             } else {

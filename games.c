@@ -233,6 +233,11 @@ void play_war() {
                 gpause();
 
                 /* draw 4th card from each deck and compare */
+                swapCards(userDeck, userCard, &userTotal, warDeck, &warTotal);
+                nextCard(&userCard, userTotal);
+                swapCards(vicDeck, vicCard, &vicTotal, warDeck, &warTotal);
+                nextCard(&vicCard, vicTotal);
+
                 putch(19); putch(17); putch(17); putch(17); putch(17); putch(17); putch(17); putch(17);
                 putch(29); putch(29); putch(29);
 
@@ -253,7 +258,7 @@ void play_war() {
                     atWar = FALSE;
                 } else if (userDeck[userCard].rank < vicDeck[vicCard].rank) {
                     print("    vic wins war!    \n\n");
-                    for (j = warTotal -1; j >= 0; j--) {
+                    for (j = warTotal - 1; j >= 0; j--) {
                         swapCards(warDeck, j, &warTotal, vicDeck, &vicTotal);
                     }
                     atWar = FALSE;

@@ -43,5 +43,5 @@ $(RSAB): rsab.c
 	$(CC) $(GFLAGS) -o $@ rsab.c
 
 clean:
-	rm -f *.o *.prg
+	rm -f *.o $(filter-out bootstrap.prg,$(wildcard *.prg))
 	@echo "Clean complete."

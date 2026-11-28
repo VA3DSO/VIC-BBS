@@ -1,6 +1,8 @@
 #pragma charmap(147, 147)
 #pragma charmap(17, 17)
 
+#define VERSION "V1.06"
+
 #define TRUE 1
 #define FALSE 0
 #define ON 1

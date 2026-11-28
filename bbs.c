@@ -60,7 +60,7 @@ void main(void) {
 
         /* firing up... */
         POKE(SV, 0);                       /* turn off speaker volume */
-        POKE(SC, 8);                       /* black on black screen */
+        POKE(SC, 238);                     /* blue on light blue screen */
 
         print("\223\005\016\010firing up...");
 
@@ -105,40 +105,39 @@ void main(void) {
     do {
 
         if (ONLINE == FALSE) {
-
-            print("\223\237\016\022VIC\222\005BBS           \237V1.06\005\n");
-            print("Last : ");
+            sprintf(O, "\223\016\005\022     VICBBS %s     \222\220\n", VERSION); print(O);
+            print(" Last : ");
             print(S.LASTCALLER);
             print("\n");
 
-            print("Calls: ");
+            print(" Calls: ");
             itoa(S.NUMCALLS, O, 10);
             print(O);
             print("\n");
 
-            print("Users: ");
+            print(" Users: ");
             itoa(S.NUMUSERS, O, 10);
             print(O);
             print("\n");
 
-            print("Mesgs: ");
+            print(" Mesgs: ");
             itoa(S.NUMMESGS, O, 10);
             print(O);
             print("\n");
 
-            print("Bulls: ");
+            print(" Bulls: ");
             itoa(S.NUMBULLS, O, 10);
             print(O);
             print("\n");
 
             if (SYSOP == TRUE) {
-                print("Sysop: IN  \022 F3 \222\n\n");
+                print(" Sysop: \236IN\220  \022 F3 \222\n\n");
             } else {
-                print("Sysop: OUT \022 F3 \222\n\n");
+                print(" Sysop: \236OUT\220 \022 F3 \222\n\n");
             }
 
-            print("Waiting...\n");
-            print("\021\021\021\021\021\021\021\021\021\021\021\021 \022 F1 \222=local \022 F7 \222=exit\221\221\221\221\221\221\221\221\221\221\221\221\221\235\235\235\235\235\235\235\235\235\235\235");
+            print(" Waiting...\005\n");
+            print("\021\021\021\021\021\021\021\021\021\021\021 \022 F1 \222=local \022 F7 \222=exit\221\221\221\221\221\221\221\221\221\221\221\221\235\235\235\235\235\235\235\235\235\235");
 
             do {
 
@@ -152,15 +151,16 @@ void main(void) {
                 } else if (ch == 134) {    /* F3 - SYSOP STATUS TOGGLE */
                     if (SYSOP == FALSE) {
                         SYSOP = TRUE;
-                        print("\221\221\235\235\235IN \021\021");
+                        print("\221\221\235\235\235\236IN \021\021");
                     } else {
                         SYSOP = FALSE;
-                        print("\221\221\235\235\235OUT\021\021");
+                        print("\221\221\235\235\235\236OUT\021\021");
                     }
                 } else if (ch == 136) {      /* F7 - EXIT */
                     waiting = FALSE;
                     ONLINE = FALSE;
                     running = FALSE;
+                    print("\n\n\220 Just a sec...");
                     hangup();
                     break;
                 }
@@ -242,7 +242,7 @@ void main(void) {
     } while (running == TRUE);
 
     /* shutting down... */
-    print("\223\005\016\010shutting down...");
+    print("\223\220\016\010shutting down...");
 
     hangup();
     close_comms();

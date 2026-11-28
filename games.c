@@ -25,6 +25,7 @@ void showCard(Card*, int);
 void clearDeck(Card*);
 void swapCards(Card*, int, int*, Card*, int*);
 void nextCard(int*, int);
+void dumpDeck(Card*, int);
 void play_mastermind();
 
 const char suits[4] = {97, 115, 120, 122};
@@ -145,6 +146,14 @@ void play_war() {
         vicTotal++;
     }
 
+    /* DEBUG DUMP DECKS 
+    print("\223\005user deck: ");
+    dumpDeck(userDeck, userCard);
+    print("\005vic deck: ");
+    dumpDeck(vicDeck, vicCard);
+    ch = gpause();
+    */
+
     showfile("war intro", 8, FALSE, 0);
 
     print("\n\nInstructions (Y/N)?");
@@ -173,6 +182,7 @@ void play_war() {
         if (userDeck[userCard].rank > vicDeck[vicCard].rank) {
             print("   user wins card!   \n\n");
             swapCards(vicDeck, vicCard, &vicTotal, userDeck, &userTotal);
+            nextCard(&userCard, userTotal);
             if(vicTotal < 1) {
                 playing = FALSE;
                 break;
@@ -180,6 +190,7 @@ void play_war() {
         } else if (userDeck[userCard].rank < vicDeck[vicCard].rank) {
             print("    vic wins card!   \n\n");
             swapCards(userDeck, userCard, &userTotal, vicDeck, &vicTotal);
+            nextCard(&vicCard, vicTotal);
             if(userTotal < 1) {
                 playing = FALSE;
                 break;
@@ -188,6 +199,12 @@ void play_war() {
             atWar = TRUE;
             warCard = 0;
             warTotal = 0;
+
+            /* move initial card to the war pile */
+            swapCards(userDeck, userCard, &userTotal, warDeck, &warTotal);
+            nextCard(&userCard, userTotal);
+            swapCards(vicDeck, vicCard, &vicTotal, warDeck, &warTotal);
+            nextCard(&vicCard, vicTotal);
 
             while (atWar == TRUE) {
 
@@ -202,8 +219,8 @@ void play_war() {
                     break;
                 }
 
-                /* move current plus 3 cards from each deck to war pile */
-                for (j = 0; j <= 3; j++) {
+                /* move 3 cards from each deck to war pile */
+                for (j = 0; j < 3; j++) {
                     swapCards(userDeck, userCard, &userTotal, warDeck, &warTotal);
                     nextCard(&userCard, userTotal);
                     swapCards(vicDeck, vicCard, &vicTotal, warDeck, &warTotal);
@@ -233,11 +250,6 @@ void play_war() {
                 gpause();
 
                 /* draw 4th card from each deck and compare */
-                swapCards(userDeck, userCard, &userTotal, warDeck, &warTotal);
-                nextCard(&userCard, userTotal);
-                swapCards(vicDeck, vicCard, &vicTotal, warDeck, &warTotal);
-                nextCard(&vicCard, vicTotal);
-
                 putch(19); putch(17); putch(17); putch(17); putch(17); putch(17); putch(17); putch(17);
                 putch(29); putch(29); putch(29);
 
@@ -252,15 +264,17 @@ void play_war() {
 
                 if (userDeck[userCard].rank > vicDeck[vicCard].rank) {
                     print("   user wins war!    \n\n");
-                    for (j = warTotal - 1; j >= 0; j--) {
+                    for (j = warTotal; j >= 0; j--) {
                         swapCards(warDeck, j, &warTotal, userDeck, &userTotal);
                     }
+                    nextCard(&userCard, userTotal);
                     atWar = FALSE;
                 } else if (userDeck[userCard].rank < vicDeck[vicCard].rank) {
                     print("    vic wins war!    \n\n");
-                    for (j = warTotal - 1; j >= 0; j--) {
+                    for (j = warTotal; j >= 0; j--) {
                         swapCards(warDeck, j, &warTotal, vicDeck, &vicTotal);
                     }
+                    nextCard(&vicCard, vicTotal);
                     atWar = FALSE;
                 } else {
                     print("     \022war again!\222      \n\n");
@@ -275,14 +289,17 @@ void play_war() {
 
         }
 
-        nextCard(&vicCard, vicTotal);
-        nextCard(&userCard, userTotal);
-
         ch = gpause();
 
         if (ch == 'q') {
             playing = FALSE;
             break;
+        } else if ((ch == 'd') && (U.SECURITY >= 5)) {
+            print("\223\005user deck: ");
+            dumpDeck(userDeck, userCard);
+            print("\005vic deck: ");
+            dumpDeck(vicDeck, vicCard);
+            ch = gpause();
         }
 
     }
@@ -300,6 +317,28 @@ void play_war() {
     gpause();
 
     print("\223\016");
+
+}
+
+void dumpDeck(Card *deck, int CardNumber) {
+
+    int i, suit, rank;
+    Card temp;
+    char ch;
+
+    for (i = 0; i < 52; i++) {
+        if (deck[i].rank > 1) {
+            if (i == CardNumber) {
+                print("\022");
+            }
+            if (ranks[deck[i].rank] == '1') {
+                sprintf(O, "%c0%c \005\222", ranks[deck[i].rank], suits[deck[i].suit]); print(O);
+            } else {
+                sprintf(O, "%c%c  \005\222", ranks[deck[i].rank], suits[deck[i].suit]); print(O);
+            }
+        }
+    }
+    print("\n\n");
 
 }
 
@@ -321,7 +360,7 @@ void shuffleDeck(Card *deck) {
     }
 
     /* shuffle deck */
-    for (i = 51; i > 0; i--) {
+    for (i = 51; i >= 0; i--) {
         j = rand() % (i + 1);
         temp = deck[i];
         deck[i] = deck[j];

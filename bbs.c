@@ -60,7 +60,7 @@ void main(void) {
 
         /* firing up... */
         POKE(SV, 0);                       /* turn off speaker volume */
-        POKE(SC, 238);                     /* blue on light blue screen */
+        POKE(SC, 8);                       /* black on black screen */
 
         print("\223\005\016\010firing up...");
 
@@ -105,7 +105,8 @@ void main(void) {
     do {
 
         if (ONLINE == FALSE) {
-            sprintf(O, "\223\016\005\022     VICBBS %s     \222\220\n", VERSION); print(O);
+            POKE(SC, 10);
+            sprintf(O, "\223\016\005\022     VICBBS %s     \222\005\n", VERSION); print(O);
             print(" Last : ");
             print(S.LASTCALLER);
             print("\n");
@@ -131,12 +132,12 @@ void main(void) {
             print("\n");
 
             if (SYSOP == TRUE) {
-                print(" Sysop: \236IN\220  \022 F3 \222\n\n");
+                print(" Sysop: \236IN\034  \022 F3 \222\n\n");
             } else {
-                print(" Sysop: \236OUT\220 \022 F3 \222\n\n");
+                print(" Sysop: \236OUT\034 \022 F3 \222\n\n");
             }
 
-            print(" Waiting...\005\n");
+            print("\005 Waiting...\034\n");
             print("\021\021\021\021\021\021\021\021\021\021\021 \022 F1 \222=local \022 F7 \222=exit\221\221\221\221\221\221\221\221\221\221\221\221\235\235\235\235\235\235\235\235\235\235");
 
             do {
@@ -160,7 +161,7 @@ void main(void) {
                     waiting = FALSE;
                     ONLINE = FALSE;
                     running = FALSE;
-                    print("\n\n\220 Just a sec...");
+                    print("\n\n\005 Just a sec...");
                     hangup();
                     break;
                 }
@@ -175,6 +176,8 @@ void main(void) {
         }
 
         if (ONLINE == TRUE) {
+
+            POKE(SC, 8);
 
             /* comment the following 'if' statement out if you'd like local mode to
              * have to go through login process instead of jumping to Command */
@@ -242,7 +245,9 @@ void main(void) {
     } while (running == TRUE);
 
     /* shutting down... */
-    print("\223\220\016\010shutting down...");
+    POKE(SC, 8);
+
+    print("\223\005\016\010shutting down...");
 
     hangup();
     close_comms();

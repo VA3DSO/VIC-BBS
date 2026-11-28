@@ -47,17 +47,19 @@ void cursor_on(void) {
 }
 
 void cursor_off(void) {
-        asm("ldy $cc");
-        asm("bne %g", exitloop);
-        asm("ldy #$01");
-        asm("sty $cd");
-        loop:
-        asm("ldy $cf");
-        asm("bne %g", loop);
-        exitloop:
-        asm("ldy #$ff");
-        asm("sty $cc");
-        CURSORSTATUS = OFF;
+
+    asm("ldy $cc");
+    asm("bne %g", exitloop);
+    asm("ldy #$01");
+    asm("sty $cd");
+    loop:
+    asm("ldy $cf");
+    asm("bne %g", loop);
+    exitloop:
+    asm("ldy #$ff");
+    asm("sty $cc");
+    CURSORSTATUS = OFF;
+
 }
 
 void beep(void) {

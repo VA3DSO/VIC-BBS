@@ -334,7 +334,7 @@ void showCard(Card *card, int c) {
 
     int i;
 
-    putch(176); putch(96); putch(96); putch(96); putch(96); putch(174);
+    putch(117); putch(96); putch(96); putch(96); putch(96); putch(105);
     putch(17); putch(157); putch(157); putch(157); putch(157); putch(157); putch(157);
 
     putch(125);
@@ -367,7 +367,7 @@ void showCard(Card *card, int c) {
         putch(17); putch(157); putch(157); putch(157); putch(157); putch(157); putch(157);
     }
 
-    putch(173); putch(96); putch(96); putch(96); putch(96); putch(189);
+    putch(106); putch(96); putch(96); putch(96); putch(96); putch(107);
 
 }
 

@@ -1,11 +1,7 @@
 # --- VIC-20 / Commodore Development Outputs ---
 
 # Common compiled/built artifacts
-*.bin
-*.crt
-*.tap
 *.d64
-*.g64
 *.t64
 *.dhd
 *.p00
@@ -16,7 +12,6 @@
 
 # cc65-specific
 *.cfg.bak
-*.s
 *.lib
 
 # --- Editor / IDE Files ---
@@ -41,10 +36,3 @@ desktop.ini
 *.swo
 ~$*.xlsm
 /Backup/
-
-# --- Worker Files ---
-ASCII Notes.txt
-Boot Strap.xlsm
-Game-Ideas.txt
-Strings.xlsx
-rsa.txt

@@ -183,6 +183,8 @@ void main(void) {
     setstr(strd[STRD_SERVERROOM_WEST_WIRES], "The west wall is\ncracked, wires hang\nloose and sparking.", D);
     setstr(strd[STRD_DRONES_DISABLED], "\nSUCCESS! Drones have\nbeen DISABLED!\n", D);
 
+    
+
     //-------------------------------------------------------------------------------
     // --- SAVE TO DISK ---
     //-------------------------------------------------------------------------------

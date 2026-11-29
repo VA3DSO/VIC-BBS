@@ -1,44 +1,5 @@
-SPADES:
-A K Q J 10 9 8 7 6 5 4 3 2
+7d vs 8d = VIC WINS
+7d goes to back of VIC deck
 
-DIAMONDS:
-A K Q J 10 9 8 7 6 5 4 3 2
-
-CLUBS:
-A K Q J 10 9 8 7 6 5 4 3 2
-
-HEARTS:
-A K Q J 10 9 8 7 6 5 4 3 2
-
-STARTING:
-
-User Deck:
-Qs 8d 9c Js 2h Kd 6s Jc 3h 2c 2s As 10d 2d 5h Ah 7c 4c 4h 7s Jh 7d Ad Kc 9d 3s
-
-VIC Deck:
-8h 7h 8c 9s Qh 3d Ac 6h 10h Qc Qd 5s 8s 10s 10c 9h Kh 5d 3s Jd 4s 6c 5c Ks 4d 6d
-
------------------------------------------------------------------------------------
-
-Round 1: 
-Qs vs 8h = User Wins
-
-User Deck:
-Qs 8d 9c Js 2h Kd 6s Jc 3h 2c 2s As 10d 2d 5h Ah 7c 4c 4h 7s Jh 7d Ad Kc 9d 3s 8h
-
-VIC Deck:
-7h 8c 9s Qh 3d Ac 6h 10h Qc Qd 5s 8s 10s 10c 9h Kh 5d 3s Jd 4s 6c 5c Ks 4d 6d
-
------------------------------------------------------------------------------------
-
-Round 2: 
-8d vs 7h = User Wins
-
-User Deck:
-Qs 8d 9c Js 2h Kd 6s Jc 3h 2c 2s As 10d 2d 5h Ah 7c 4c 4h 7s Jh 7d Ad Kc 9d 3s 8h
-
-VIC Deck:
-7h 8c 9s Qh 3d Ac 6h 10h Qc Qd 5s 8s 10s 10c 9h Kh 5d 3s Jd 4s 6c 5c Ks 4d 6d
-
------------------------------------------------------------------------------------
+Kc vs 9d = USER WINS
 

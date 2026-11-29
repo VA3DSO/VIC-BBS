@@ -7,6 +7,7 @@
 #include <string.h>
 #include "common.h"
 #include "global.h"
+#include "games.h"
 
 typedef struct {
     int rank;
@@ -88,6 +89,8 @@ void main(void) {
                                 showfile("rsa intro", 8, TRUE, 0); 
                                 /* bootstrap("RSA"); */
                                 break;
+                            case '0':
+                                bootstrap("RSA");
                             case 'X':
                                 running = FALSE;
                                 break;
@@ -154,6 +157,7 @@ void play_war() {
     ch = gpause();
     */
 
+    /*
     showfile("war intro", 8, FALSE, 0);
 
     print("\n\nInstructions (Y/N)?");
@@ -162,6 +166,7 @@ void play_war() {
     if (yn == 'Y') {
         showfile("war inst", 8, TRUE, 0);
     }
+    */
 
     while(playing == TRUE) {
 

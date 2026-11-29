@@ -17,11 +17,12 @@ void main() {
     LOCALMODE = PEEK(BS_LOCALMODE);
     U.ID = PEEK(BS_ID);
 
-    /* enable running directly from load! */
+    /* enable running directly from load! 
     LOCALMODE = TRUE;
     U.ID = 1;
     POKE(BS_MODULE, 5);
     POKE(SC, 8);
+    */
 
     ONLINE = carrierdetect();
 
@@ -29,9 +30,8 @@ void main() {
         play_red_sector_a();
     }
 
-    /* re-enable for BBS connectivity! 
-    bootstrap("GAMES");
-    */
+    /* re-enable for BBS connectivity! */ 
+    bootstrap("GAMES");    
 
 }
 

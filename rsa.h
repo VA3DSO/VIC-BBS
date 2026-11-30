@@ -9,7 +9,7 @@
 
 */
 
-/* A STRINGS */
+/* A STRINGS - 30 MAX! */
 #define STRA_GAME_PROMPT 0
 #define STRA_GAME_HUH 1
 #define STRA_MIRR 2
@@ -17,13 +17,13 @@
 #define STRA_KEYS 4
 #define STRA_COMP 5
 
-/* B STRINGS */
+/* B STRINGS - 153 MAX! */
 #define STRB_YOU_SEE 0
 #define STRB_ITEMS_HERE 1
 #define STRB_CRYO_NAME 2
 #define STRB_CRYO_MIRROR_NAME 3
 #define STRB_CRYO_POSTER_NAME 4
-#define STRB_HALLWAY1_NAME 5			// shared with all Hallways
+#define STRB_HALLWAY1_NAME 5			    // shared with some Hallways
 #define STRB_HALLWAY1_EAST_MORE_HALLWAY 6	// shared with some Hallways
 #define STRB_SERVERROOM_NAME 7
 #define STRB_KEYS_NAME 8
@@ -35,8 +35,10 @@
 #define STRB_NOTHING_TO_DROP 14
 #define STRB_INCORRECT 15
 #define STRB_TERMINAL_LOCKED 16
+#define STRB_LABORATORY_NAME 17
+#define STRB_MEDICALBAY_NAME 18
 
-/* C STRINGS */
+/* C STRINGS - 128 MAX! */
 #define STRC_BUZZING 0
 #define STRC_NOTHING 1
 #define STRC_YOU_UNLOCKED_DOOR 2
@@ -45,7 +47,7 @@
 #define STRC_CRYO_NORTH_CRYO_BEDS 5
 #define STRC_CRYO_SOUTH_DOORWAY 6
 #define STRC_CRYO_EAST_MIRROR 7
-#define STRC_HALLWAY1_DESC 8			// shared with all Hallways
+#define STRC_HALLWAY1_DESC 8			        // shared with some Hallways
 #define STRC_HALLWAY1_SOUTH_SERVER_ROOM 9
 #define STRC_SERVERROOM_NORTH_HALLWAY 10
 #define STRC_CANT_TAKE_THAT 11
@@ -54,8 +56,12 @@
 #define STRC_SERVERROOM_COMPUTER 14
 #define STRC_ENTER_PASSWORD 15
 #define STRC_COMPUTER_TERMINAL 16
+#define STRC_LABORATORY_SOUTH_DOOR 17
+#define STRC_HALLWAY4_NORTH_LAB 19
+#define STRC_HALLWAY4_SOUTH_MEDBAY 20
+#define STRC_MEDICALBAY_NORTH_DOOR 21
 
-/* D STRINGS */
+/* D STRINGS - 64 MAX! */
 #define STRD_RSA 0
 #define STRD_CRYO_DESC 1
 #define STRD_CRYO_WEST_POSTER 2
@@ -68,6 +74,15 @@
 #define STRD_CRYO_POSTER_GONE 9
 #define STRD_CRYO_MIRROR_GONE 10
 #define STRD_DRONES_DISABLED 11
+#define STRD_LABORATORY_DESC 12
+#define STRD_LABORATORY_NORTH_TANKS 13
+#define STRD_LABORATORY_EAST_MICROSCOPE 14
+#define STRD_LABORATORY_WEST_SHELVES 15
+#define STRD_HALLWAY4_DESC 16
+#define STRD_MEDICALBAY_DESC 17
+#define STRD_MEDICALBAY_SOUTH_SINK 18
+#define STRD_MEDICALBAY_EAST_CABINETS 19
+#define STRD_MEDICALBAY_WEST_GURNEY 20
 
 /* GAME PARAMETERS */
 #define MAXROOMS 3
@@ -97,14 +112,24 @@
 #define HALLWAY1    1
 #define SERVERROOM  2
 
-#define HALLWAY2    4
+#define LABORATORY  3
+#define HALLWAY4    4
+#define MEDICALBAY  5
 
-#define HALLWAY3    7
+#define MESSHALL    6
+#define HALLWAY7    7
+#define STORAGEROOM 8
 
 #define BARRACKS    9
-#define HALLWAY4    10
+#define HALLWAY10   10
+#define QUARTERMSTR 11
 
 #define ELEVATOR    12
+
+#define YARD        13
+#define FENCE14     14
+#define FENCE15     15
+#define FENCE16     16
 
 /* ITEMS */
 #define MIRROR      0

@@ -1,3 +1,17 @@
+/* 
+
+WHERE I LEFT OFF:
+
+I added the lab, the medical bay and hallway 4. I thought I did it all properly, 
+but after running RSA Builder, the game is now corrupt when it runs.
+
+Double check all your stuff! See if you over wrote something you shouldn't have.
+
+GOOD LUCK!
+
+*/
+
+
 #pragma charmap(147, 147)
 #pragma charmap(17, 17)
 #include <cbm.h>
@@ -45,8 +59,29 @@ void main(void) {
 
     setstr(strd[STRD_RSA], "\223\034>>> \022RED\222 \022\005SECTOR\222\034 \022A\222 <<<\005", D);
 
+
+    /* ROOM TEMPLATE
+    rooms[ROOM_NAME].name[STR_T] = ?;
+    rooms[ROOM_NAME].name[STR_N] = STR?_ROOM_NAME_NAME;
+    rooms[ROOM_NAME].locked = FALSE;
+    rooms[ROOM_NAME].description[STR_T] = ?;
+    rooms[ROOM_NAME].description[STR_N] = STR?_ROOM_NAME_DESC;
+    rooms[ROOM_NAME].doors[NORTH] = ?;
+    rooms[ROOM_NAME].doors[SOUTH] = ?;
+    rooms[ROOM_NAME].doors[EAST] = ?;
+    rooms[ROOM_NAME].doors[WEST] = ?;
+    rooms[ROOM_NAME].dirdesc[NORTH][STR_T] = ?;
+    rooms[ROOM_NAME].dirdesc[NORTH][STR_N] = STR?_ROOM_NAME_NORTH_DESC;         
+    rooms[ROOM_NAME].dirdesc[SOUTH][STR_T] = ?;
+    rooms[ROOM_NAME].dirdesc[SOUTH][STR_N] = STR?_ROOM_NAME_SOUTH_DESC;
+    rooms[ROOM_NAME].dirdesc[EAST][STR_T] = ?;
+    rooms[ROOM_NAME].dirdesc[EAST][STR_N] = STR?_ROOM_NAME_EAST_DESC;
+    rooms[ROOM_NAME].dirdesc[WEST][STR_T] = ?;
+    rooms[ROOM_NAME].dirdesc[WEST][STR_N] = STR?_ROOM_NAME_WEST_DESC;
+    */
+
     //-------------------------------------------------------------------------------
-    // --- CRYO CHAMBER ---
+    // --- 0. CRYO CHAMBER ---
     //-------------------------------------------------------------------------------
     rooms[CRYOCHAMBER].name[STR_T] = B;
     rooms[CRYOCHAMBER].name[STR_N] = STRB_CRYO_NAME;
@@ -111,7 +146,7 @@ void main(void) {
     setstr(strd[STRD_CRYO_MIRROR_GONE], "A dusty oval outline.\nWas there a mirror\nhere?", D);
 
     //-------------------------------------------------------------------------------
-    // --- HALLWAY 1 ---
+    // --- 1. HALLWAY ---
     //-------------------------------------------------------------------------------
     rooms[HALLWAY1].name[STR_T] = B;
     rooms[HALLWAY1].name[STR_N] = STRB_HALLWAY1_NAME;
@@ -120,8 +155,8 @@ void main(void) {
     rooms[HALLWAY1].description[STR_N] = STRC_HALLWAY1_DESC;
     rooms[HALLWAY1].doors[NORTH] = CRYOCHAMBER;
     rooms[HALLWAY1].doors[SOUTH] = SERVERROOM;
-    rooms[HALLWAY1].doors[EAST] = NO_EXIT;
-    rooms[HALLWAY1].doors[WEST] = NO_EXIT;         // Hallway 2 (eventually)
+    rooms[HALLWAY1].doors[EAST] = HALLWAY4;
+    rooms[HALLWAY1].doors[WEST] = NO_EXIT;
     rooms[HALLWAY1].dirdesc[NORTH][STR_T] = D;
     rooms[HALLWAY1].dirdesc[NORTH][STR_N] = STRD_HALLWAY1_NORTH_CRYO_CHAMBER;         
     rooms[HALLWAY1].dirdesc[SOUTH][STR_T] = C;
@@ -139,7 +174,7 @@ void main(void) {
     setstr(strd[STRD_HALLWAY1_WEST_WINDOW], "A window through\nwhich you can see a\ndystopian wasteland.", D);
 
     //-------------------------------------------------------------------------------
-    // --- SERVER ROOM ---
+    // --- 2. SERVER ROOM ---
     //-------------------------------------------------------------------------------
     rooms[SERVERROOM].name[STR_T] = B;
     rooms[SERVERROOM].name[STR_N] = STRB_SERVERROOM_NAME;
@@ -183,7 +218,138 @@ void main(void) {
     setstr(strd[STRD_SERVERROOM_WEST_WIRES], "The west wall is\ncracked, wires hang\nloose and sparking.", D);
     setstr(strd[STRD_DRONES_DISABLED], "\nSUCCESS! Drones have\nbeen DISABLED!\n", D);
 
+    //-------------------------------------------------------------------------------
+    // --- 3. LABORATORY ---
+    //-------------------------------------------------------------------------------
+    rooms[LABORATORY].name[STR_T] = B;
+    rooms[LABORATORY].name[STR_N] = STRB_LABORATORY_NAME;
+    rooms[LABORATORY].locked = TRUE;
+    rooms[LABORATORY].description[STR_T] = D;
+    rooms[LABORATORY].description[STR_N] = STRD_LABORATORY_DESC;
+    rooms[LABORATORY].doors[NORTH] = NO_EXIT;
+    rooms[LABORATORY].doors[SOUTH] = HALLWAY4;
+    rooms[LABORATORY].doors[EAST] = NO_EXIT;
+    rooms[LABORATORY].doors[WEST] = NO_EXIT;
+    rooms[LABORATORY].dirdesc[NORTH][STR_T] = D;
+    rooms[LABORATORY].dirdesc[NORTH][STR_N] = STRD_LABORATORY_NORTH_TANKS;         
+    rooms[LABORATORY].dirdesc[SOUTH][STR_T] = C;
+    rooms[LABORATORY].dirdesc[SOUTH][STR_N] = STRC_LABORATORY_SOUTH_DOOR;
+    rooms[LABORATORY].dirdesc[EAST][STR_T] = D;
+    rooms[LABORATORY].dirdesc[EAST][STR_N] = STRD_LABORATORY_EAST_MICROSCOPE;
+    rooms[LABORATORY].dirdesc[WEST][STR_T] = D;
+    rooms[LABORATORY].dirdesc[WEST][STR_N] = STRD_LABORATORY_WEST_SHELVES;
+
+    setstr(strb[STRB_LABORATORY_NAME], "Laboratory", B);
+
+    setstr(strc[STRC_LABORATORY_SOUTH_DOOR], "A door leading to a\nhallway.", C);
+
+    setstr(strd[STRD_LABORATORY_DESC], "You enter a ruined\nlab, shattered glass\ncrunches underfoot.", D);
+    setstr(strd[STRD_LABORATORY_EAST_MICROSCOPE], "A broken microscope\nsits on a dusty\ntable.", D);
+    setstr(strd[STRD_LABORATORY_NORTH_TANKS], "Cracked specimen\ntanks ooze foul\nresidue into the\nfloor.", D);
+    setstr(strd[STRD_LABORATORY_WEST_SHELVES], "Broken shelves with\nglowing goo on the\nfloor.", D);
     
+    //-------------------------------------------------------------------------------
+    // --- 4. HALLWAY ---
+    //-------------------------------------------------------------------------------
+    rooms[HALLWAY4].name[STR_T] = B;
+    rooms[HALLWAY4].name[STR_N] = STRB_HALLWAY1_NAME;
+    rooms[HALLWAY4].locked = FALSE;
+    rooms[HALLWAY4].description[STR_T] = D;
+    rooms[HALLWAY4].description[STR_N] = STRD_HALLWAY4_DESC;
+    rooms[HALLWAY4].doors[NORTH] = LABORATORY;
+    rooms[HALLWAY4].doors[SOUTH] = MEDICALBAY;
+    rooms[HALLWAY4].doors[EAST] = NO_EXIT;
+    rooms[HALLWAY4].doors[WEST] = HALLWAY1;
+    rooms[HALLWAY4].dirdesc[NORTH][STR_T] = C;
+    rooms[HALLWAY4].dirdesc[NORTH][STR_N] = STRC_HALLWAY4_NORTH_LAB;         
+    rooms[HALLWAY4].dirdesc[SOUTH][STR_T] = C;
+    rooms[HALLWAY4].dirdesc[SOUTH][STR_N] = STRC_HALLWAY4_SOUTH_MEDBAY;
+    rooms[HALLWAY4].dirdesc[EAST][STR_T] = B;
+    rooms[HALLWAY4].dirdesc[EAST][STR_N] = STRB_HALLWAY1_EAST_MORE_HALLWAY;
+    rooms[HALLWAY4].dirdesc[WEST][STR_T] = B;
+    rooms[HALLWAY4].dirdesc[WEST][STR_N] = STRB_HALLWAY1_EAST_MORE_HALLWAY;
+
+    setstr(strc[STRC_HALLWAY4_NORTH_LAB], "A door leading to\nthe lab.", C);
+    setstr(strc[STRC_HALLWAY4_SOUTH_MEDBAY], "A door leading to\nthe medical bay.", C);
+
+    setstr(strd[STRD_HALLWAY4_DESC], "There are rows of\nclosed doors. The\nfloor is covered in\nstains.", D);
+
+    //-------------------------------------------------------------------------------
+    // --- 5. MEDICAL BAY ---
+    //-------------------------------------------------------------------------------
+    rooms[MEDICALBAY].name[STR_T] = B;
+    rooms[MEDICALBAY].name[STR_N] = STRB_MEDICALBAY_NAME;
+    rooms[MEDICALBAY].locked = TRUE;
+    rooms[MEDICALBAY].description[STR_T] = D;
+    rooms[MEDICALBAY].description[STR_N] = STRD_MEDICALBAY_DESC;
+    rooms[MEDICALBAY].doors[NORTH] = HALLWAY4;
+    rooms[MEDICALBAY].doors[SOUTH] = NO_EXIT;
+    rooms[MEDICALBAY].doors[EAST] = NO_EXIT;
+    rooms[MEDICALBAY].doors[WEST] = NO_EXIT;
+    rooms[MEDICALBAY].dirdesc[NORTH][STR_T] = C;
+    rooms[MEDICALBAY].dirdesc[NORTH][STR_N] = STRC_MEDICALBAY_NORTH_DOOR;         
+    rooms[MEDICALBAY].dirdesc[SOUTH][STR_T] = D;
+    rooms[MEDICALBAY].dirdesc[SOUTH][STR_N] = STRD_MEDICALBAY_SOUTH_SINK;
+    rooms[MEDICALBAY].dirdesc[EAST][STR_T] = D;
+    rooms[MEDICALBAY].dirdesc[EAST][STR_N] = STRD_MEDICALBAY_EAST_CABINETS;
+    rooms[MEDICALBAY].dirdesc[WEST][STR_T] = D;
+    rooms[MEDICALBAY].dirdesc[WEST][STR_N] = STRD_MEDICALBAY_WEST_GURNEY;
+
+    setstr(strb[STRB_MEDICALBAY_NAME], "Medical Bay", B);
+
+    setstr(strc[STRC_MEDICALBAY_NORTH_DOOR], "A door leading to a\nhallway.", C);
+    
+    setstr(strd[STRD_MEDICALBAY_DESC], "The room reeks of\nantiseptic, gear is\nscattered in\ndisarray.", D);
+    setstr(strd[STRD_MEDICALBAY_SOUTH_SINK], "A shattered sink\ndrips steadily, rust\nstains streak the\ntiles.", D);
+    setstr(strd[STRD_MEDICALBAY_EAST_CABINETS], "Broken cabinets with\nthe contents spilt\nonto the counters.", D);
+    setstr(strd[STRD_MEDICALBAY_WEST_GURNEY], "An overturned gurney\nblocks the wall,\nwheels bent and\ntwisted.", D);
+
+    //-------------------------------------------------------------------------------
+    // --- 6. MESS HALL ---
+    //-------------------------------------------------------------------------------
+
+
+    //-------------------------------------------------------------------------------
+    // --- 7. HALLWAY ---
+    //-------------------------------------------------------------------------------
+
+    //-------------------------------------------------------------------------------
+    // --- 8. STORAGE ROOM ---
+    //-------------------------------------------------------------------------------
+
+    //-------------------------------------------------------------------------------
+    // --- 9. BARRACKS ---
+    //-------------------------------------------------------------------------------
+    // NEED FLASHLIGTH OTHERWISE ITS PITCH BLACK
+
+    //-------------------------------------------------------------------------------
+    // --- 10. HALLWAY ---
+    //-------------------------------------------------------------------------------
+
+    //-------------------------------------------------------------------------------
+    // --- 11. QUARTERMASTER ---
+    //-------------------------------------------------------------------------------
+
+    //-------------------------------------------------------------------------------
+    // --- 12. ELEVATOR ---
+    //-------------------------------------------------------------------------------
+
+    //-------------------------------------------------------------------------------
+    // --- 13. YARD ---
+    //-------------------------------------------------------------------------------
+
+    //-------------------------------------------------------------------------------
+    // --- 14. PERIMETER FENCE ---
+    //-------------------------------------------------------------------------------
+
+    //-------------------------------------------------------------------------------
+    // --- 15. PERIMETER FENCE ---
+    //-------------------------------------------------------------------------------
+
+    //-------------------------------------------------------------------------------
+    // --- 16. PERIMETER FENCE ---
+    //-------------------------------------------------------------------------------
+
 
     //-------------------------------------------------------------------------------
     // --- SAVE TO DISK ---

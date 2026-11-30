@@ -105,8 +105,8 @@ void main(void) {
     do {
 
         if (ONLINE == FALSE) {
-            POKE(SC, 10);
-            sprintf(O, "\223\016\005\022     VICBBS %s     \222\005\n", VERSION); print(O);
+
+            sprintf(O, "\223\016\005\022VIC\222BBS           %s\n", VERSION); print(O);
             print(" Last : ");
             print(S.LASTCALLER);
             print("\n");
@@ -132,12 +132,12 @@ void main(void) {
             print("\n");
 
             if (SYSOP == TRUE) {
-                print(" Sysop: \236IN\034  \022 F3 \222\n\n");
+                print(" Sysop: \236IN\005  \022 F3 \222\n\n");
             } else {
-                print(" Sysop: \236OUT\034 \022 F3 \222\n\n");
+                print(" Sysop: \236OUT\005 \022 F3 \222\n\n");
             }
 
-            print("\005 Waiting...\034\n");
+            print("\005 Waiting...\n");
             print("\021\021\021\021\021\021\021\021\021\021\021 \022 F1 \222=local \022 F7 \222=exit\221\221\221\221\221\221\221\221\221\221\221\221\235\235\235\235\235\235\235\235\235\235");
 
             do {
